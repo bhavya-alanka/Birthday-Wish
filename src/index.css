@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-cursive: "Dancing Script", cursive;
+}
+
+:root {
+  --pink-soft: #ffedfa;
+  --purple-soft: #f0e7ff;
+  --accent-rose: #f43f5e; /* Rose 500 */
+  --accent-fuchsia: #a21caf; /* Fuchsia 700 */
+  --text-main: #4a1d1d;
+}
+
+body {
+  @apply antialiased overflow-x-hidden;
+  background: radial-gradient(circle at top left, #ffedfa, #fdf2f8 30%, #f0e7ff 100%);
+  color: var(--text-main);
+  cursor: default;
+}
+
+/* Glassmorphism utility - refined for Immersive UI */
+.glass {
+  @apply backdrop-blur-xl bg-white/50 border border-white/60 shadow-xl shadow-rose-100/50;
+}
+
+.glass-dark {
+  @apply backdrop-blur-lg bg-rose-900/10 border border-white/10 shadow-2xl;
+}
+
+/* Custom cursor glow effect - rose themed */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-pink-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-pink-200 rounded-full hover:bg-pink-300 transition-colors;
+}
+
+/* Handwritten letter style */
+.handwritten {
+  font-family: 'Dancing Script', cursive;
+  line-height: 1.8;
+}
+
+/* Animation utilities */
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.95; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
